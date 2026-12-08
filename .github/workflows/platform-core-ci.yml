@@ -1,0 +1,27 @@
+name: AleefShop Platform Core CI
+
+on:
+  push:
+    branches: [aleefshop-development]
+    paths: ['packages/aleefshop/platform-core/**', '.github/workflows/platform-core-ci.yml']
+  pull_request:
+    branches: [aleefshop-development]
+    paths: ['packages/aleefshop/platform-core/**', '.github/workflows/platform-core-ci.yml']
+
+jobs:
+  package-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: packages/aleefshop/platform-core
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          coverage: none
+      - uses: ramsey/composer-install@v3
+        with:
+          working-directory: packages/aleefshop/platform-core
+      - run: composer validate --strict
+      - run: composer test
