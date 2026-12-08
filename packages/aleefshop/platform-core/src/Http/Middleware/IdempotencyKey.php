@@ -26,7 +26,7 @@ class IdempotencyKey
 
         $operation = $request->route()?->getName() ?: ($request->method().' '.$request->path());
         $keyHash = hash('sha256', get_class($actor).'|'.$actor->getAuthIdentifier().'|'.$operation.'|'.$key);
-        $requestHash = hash('sha256', $request->getContent());
+        $requestHash = hash('sha256', $request->method().'|'.$request->fullUrl().'|'.$request->getContent());
         $table = config('platform-core.tables.idempotency_keys');
 
         try {
@@ -46,7 +46,7 @@ class IdempotencyKey
             if (! $existing) throw $exception;
 
             if (! hash_equals((string) $existing->request_hash, $requestHash)) {
-                abort(409, 'Idempotency key was reused with a different request body.');
+                abort(409, 'Idempotency key was reused with a different request.');
             }
 
             if ($existing->status === 'completed') {

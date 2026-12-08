@@ -20,8 +20,24 @@ The foundation already has country, zone, module, store, currency, user, vendor 
 - New routes are read-only; no admin mutation endpoint yet.
 - No tenants or store mappings seeded by default.
 
-## Validation status
-The source is committed, but Composer install, PHP lint, PHPUnit, MariaDB migration, Passport guard integration and foundation regression tests have not yet been run. Do not call this package production-ready until those gates pass.
+## Validation evidence
+GitHub Actions run: [AleefShop Platform Core CI](https://github.com/AleefMart/Mdakadir/actions/runs/48060124238)
+- PHP 8.2.36
+- Composer dependencies installed successfully (Laravel Framework 12.75.0, Testbench 10.13.0).
+- `composer validate --strict`: passed.
+- `composer test`: passed — 5 tests, 18 assertions.
+- The separate PHP lint step has been added for the next CI run.
+
+## Remaining release gates
+- PHP lint step in the next CI run.
+- MariaDB 10.6 migration test and SQL query-plan/index review.
+- Passport guard/API integration against the actual foundation app.
+- Role/membership tests with real legacy user/store records.
+- Full SQL dump versus 259 migration files parity report.
+- Existing customer/order/POS/warehouse/accounting regression tests.
+- Staging install and rollback rehearsal.
+
+This package is **not production-ready yet**. Do not apply its migration to production until every gate above is passed and reviewed.
 
 ## Next S1 increments
 1. Finish SQL dump vs migration parity.

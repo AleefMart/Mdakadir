@@ -24,4 +24,5 @@ jobs:
         with:
           working-directory: packages/aleefshop/platform-core
       - run: composer validate --strict
+      - run: composer lint
       - run: composer test
